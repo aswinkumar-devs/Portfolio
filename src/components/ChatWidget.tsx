@@ -78,7 +78,7 @@ const ChatWidget = () => {
   }, [messages, open]);
 
   useEffect(() => {
-    if (open) inputRef.current?.focus();
+    if (open && window.innerWidth >= 640) inputRef.current?.focus();
   }, [open]);
 
   const clearChat = () => {
@@ -111,7 +111,7 @@ const ChatWidget = () => {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.95 }}
             transition={{ duration: 0.22, ease: "easeOut" }}
-            className="fixed bottom-20 sm:bottom-24 inset-x-3 sm:inset-x-auto sm:right-6 z-50 flex h-[min(28rem,calc(100dvh-6.5rem))] w-auto sm:w-[22rem] flex-col overflow-hidden rounded-2xl border border-primary/30 bg-background/95 dark:bg-background/70 backdrop-blur-xl shadow-[0_0_40px_hsl(var(--primary)/0.25)]"
+            className="fixed bottom-[4.75rem] sm:bottom-24 inset-x-3 sm:inset-x-auto sm:right-6 z-50 flex h-[min(26rem,calc(100dvh-6rem))] sm:h-[min(28rem,calc(100dvh-6.5rem))] w-auto sm:w-[22rem] flex-col overflow-hidden rounded-3xl sm:rounded-2xl border border-primary/40 sm:border-primary/30 bg-background/95 dark:bg-background/70 backdrop-blur-xl shadow-[0_0_40px_hsl(var(--primary)/0.25)]"
           >
 
             <div className="flex items-center justify-between border-b border-primary/20 px-3.5 sm:px-4 py-2.5 sm:py-3">
@@ -131,7 +131,7 @@ const ChatWidget = () => {
                 <button
                   onClick={() => setOpen(false)}
                   aria-label="Close chat"
-                  className="rounded-full p-1.5 sm:p-1 text-muted-foreground transition-colors hover:text-primary"
+                  className="rounded-full p-2 sm:p-1 text-muted-foreground transition-colors hover:text-primary"
                 >
                   <X size={16} />
                 </button>
@@ -155,7 +155,7 @@ const ChatWidget = () => {
             </div>
 
             <div className="border-t border-primary/15 px-3 py-2 sm:py-2.5">
-              <div className="neon-scroll flex max-h-[4.75rem] flex-wrap gap-1.5 sm:gap-2 overflow-y-auto pr-1">
+              <div className="neon-scroll flex max-h-[5.5rem] sm:max-h-[4.75rem] flex-wrap gap-1.5 sm:gap-2 overflow-y-auto pr-1">
                 {PILLS.map((p) => (
                   <button
                     key={p}
@@ -196,7 +196,7 @@ const ChatWidget = () => {
       </AnimatePresence>
 
       <div className="fixed bottom-3 right-3 sm:bottom-6 sm:right-6 z-50 flex flex-col items-center gap-1 sm:gap-1.5">
-        <span className="rounded-full border border-primary/40 bg-background/80 px-2 sm:px-2.5 py-0.5 text-[9px] sm:text-[10px] font-semibold uppercase tracking-widest text-primary backdrop-blur-sm">
+        <span className="rounded-full border border-primary/40 bg-background/80 max-sm:bg-background/85 px-2 sm:px-2.5 py-0.5 text-[9px] sm:text-[10px] font-semibold uppercase tracking-widest text-primary backdrop-blur-sm max-sm:shadow-[0_0_12px_hsl(var(--primary)/0.35)]">
           AI Chatbot
         </span>
         <button

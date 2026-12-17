@@ -1,16 +1,27 @@
 import { useEffect, useState } from "react";
-import { Menu, X } from "lucide-react";
+import { AnimatePresence, motion } from "framer-motion";
+import {
+  Menu,
+  X,
+  User,
+  Briefcase,
+  Cpu,
+  GraduationCap,
+  FolderGit2,
+  Sparkles,
+  Send,
+} from "lucide-react";
 import ThemeToggle from "./ThemeToggle";
 import { Button } from "@/components/ui/button";
 
 const links = [
-  { id: "about", label: "About" },
-  { id: "experience", label: "Experience" },
-  { id: "skills", label: "Skills" },
-  { id: "education", label: "Education" },
-  { id: "projects", label: "Projects" },
-  { id: "why-hire-me", label: "Why Hire Me" },
-  { id: "contact", label: "Contact" },
+  { id: "about", label: "About", num: "01", icon: User },
+  { id: "experience", label: "Experience", num: "02", icon: Briefcase },
+  { id: "skills", label: "Skills", num: "03", icon: Cpu },
+  { id: "education", label: "Education", num: "04", icon: GraduationCap },
+  { id: "projects", label: "Projects", num: "05", icon: FolderGit2 },
+  { id: "why-hire-me", label: "Why Hire Me", num: "06", icon: Sparkles },
+  { id: "contact", label: "Contact", num: "07", icon: Send },
 ];
 
 const Navbar = () => {
@@ -67,18 +78,25 @@ const Navbar = () => {
   return (
     <header
       className={`fixed top-0 inset-x-0 z-50 transition-smooth ${
-        scrolled ? "glass shadow-card" : "bg-transparent"
+        scrolled ? "lg:glass lg:shadow-card" : "bg-transparent"
       }`}
       style={{ position: "fixed" }}
     >
-      <nav aria-label="Main navigation" className="max-w-7xl mx-auto px-4 sm:px-6 py-3 sm:py-4 flex items-center justify-between">
+      <nav
+        aria-label="Main navigation"
+        className={`max-w-7xl mx-auto px-4 sm:px-6 py-3 sm:py-4 flex items-center justify-between transition-all duration-300 ${
+          scrolled
+            ? "max-lg:mx-3 max-lg:mt-2.5 max-lg:rounded-2xl max-lg:glass max-lg:shadow-card max-lg:border max-lg:border-primary/25 max-lg:py-2.5"
+            : ""
+        }`}
+      >
         <Button variant="ghost"
           onClick={() => {
             document.getElementById("home")?.scrollIntoView({ behavior: "smooth" });
             setActive("");
             window.dispatchEvent(new CustomEvent("portfolio:navigate", { detail: "home" }));
           }}
-          className="h-auto p-0 text-lg sm:text-xl font-bold gradient-text hover:bg-transparent hover:scale-105 transition-smooth flex items-center group"
+          className="h-auto min-h-[40px] lg:min-h-0 px-1 lg:p-0 text-lg sm:text-xl font-bold gradient-text hover:bg-transparent hover:scale-105 transition-smooth flex items-center group"
           aria-label="Go to home"
           title="Home"
         >
@@ -116,22 +134,88 @@ const Navbar = () => {
         </div>
       </nav>
 
-      {open && (
-        <div id="mobile-navigation" className="lg:hidden max-h-[calc(100dvh-4.5rem)] overflow-y-auto border-t border-border bg-background/95 backdrop-blur-xl">
-          <ul className="px-4 sm:px-6 py-3 sm:py-4 flex flex-col gap-1.5 sm:gap-2">
-            {links.map((l) => (
-              <li key={l.id}>
-                <Button variant="ghost"
-                  onClick={() => go(l.id)}
-                  className={`h-auto w-full justify-start text-left px-3.5 py-2.5 sm:px-4 sm:py-3 rounded-lg text-sm hover:bg-primary/10 transition-smooth ${active === l.id ? "bg-primary/10 text-primary" : ""}`}
-                >
-                  {l.label}
-                </Button>
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
+      <AnimatePresence>
+        {open && (
+          <>
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.16 }}
+              onClick={() => setOpen(false)}
+              className="fixed inset-0 top-[60px] z-[-1] bg-black/25 backdrop-blur-[2px] lg:hidden"
+              aria-hidden="true"
+            />
+            <motion.div
+              id="mobile-navigation"
+              initial={{ opacity: 0, y: -10, scale: 0.98 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -10, scale: 0.98 }}
+              transition={{ duration: 0.2, ease: "easeOut" }}
+              className="lg:hidden mx-3 mt-2 max-h-[calc(100dvh-5.5rem)] overflow-y-auto rounded-2xl border border-primary/25 bg-background/95 backdrop-blur-xl shadow-elegant"
+            >
+              <div className="p-3.5">
+                <div className="flex items-center justify-between px-1 pb-2.5 mb-2.5 border-b border-border/50">
+                  <span className="text-[10px] font-mono uppercase tracking-widest text-muted-foreground">
+                    Navigation // Modules
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 text-[10px] font-mono text-emerald-500">
+                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                    Online
+                  </span>
+                </div>
+                <ul className="grid grid-cols-2 gap-2">
+                  {links.map((l) => {
+                    const isActive = active === l.id;
+                    const Icon = l.icon;
+                    const isContact = l.id === "contact";
+                    return (
+                      <li key={l.id} className={isContact ? "col-span-2" : ""}>
+                        <button
+                          type="button"
+                          onClick={() => go(l.id)}
+                          className={`w-full min-h-[48px] flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-left transition-all active:scale-[0.98] ${
+                            isContact
+                              ? "gradient-primary text-primary-foreground shadow-glow justify-center font-semibold"
+                              : isActive
+                              ? "bg-primary/15 text-primary border border-primary/35 shadow-sm font-semibold"
+                              : "glass border border-border/50 text-foreground/85 hover:border-primary/30"
+                          }`}
+                        >
+                          <span
+                            className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg ${
+                              isContact
+                                ? "bg-white/20 text-white"
+                                : isActive
+                                ? "gradient-primary text-primary-foreground"
+                                : "bg-primary/10 text-primary"
+                            }`}
+                          >
+                            <Icon size={14} />
+                          </span>
+                          <div className="min-w-0 flex-1">
+                            {!isContact && (
+                              <div className="text-[9px] font-mono opacity-60 leading-none mb-0.5">
+                                {l.num}
+                              </div>
+                            )}
+                            <div className="text-xs font-semibold truncate leading-tight">
+                              {isContact ? "07 • Let's Connect" : l.label}
+                            </div>
+                          </div>
+                          {isActive && !isContact && (
+                            <span className="h-2 w-2 shrink-0 rounded-full bg-primary shadow-[0_0_8px_hsl(var(--primary))]" />
+                          )}
+                        </button>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            </motion.div>
+          </>
+        )}
+      </AnimatePresence>
     </header>
   );
 };

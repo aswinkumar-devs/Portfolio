@@ -42,9 +42,9 @@ const Loader = () => {
             }}
           />
 
-          <div className="relative flex flex-col items-center gap-10">
+          <div className="relative flex flex-col items-center gap-7 sm:gap-10 px-4">
             {/* orbital monogram */}
-            <div className="relative h-32 w-32 flex items-center justify-center">
+            <div className="relative h-24 w-24 sm:h-32 sm:w-32 flex items-center justify-center">
               <motion.span
                 className="absolute inset-0 rounded-full border border-primary/20"
                 animate={{ rotate: 360 }}
@@ -61,18 +61,18 @@ const Loader = () => {
                 transition={{ duration: 1.4, repeat: Infinity, ease: "linear" }}
               />
               <motion.div
-                className="absolute inset-5 rounded-full gradient-primary shadow-glow flex items-center justify-center"
+                className="absolute inset-4 sm:inset-5 rounded-full gradient-primary shadow-glow flex items-center justify-center"
                 animate={{ scale: [0.92, 1.04, 0.92] }}
                 transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
               >
-                <span className="text-primary-foreground font-extrabold text-2xl tracking-tight">
+                <span className="text-primary-foreground font-extrabold text-xl sm:text-2xl tracking-tight">
                   AK
                 </span>
               </motion.div>
             </div>
 
             {/* animated name */}
-            <div className="flex gap-[2px] md:gap-1">
+            <div className="flex gap-[1px] sm:gap-[2px] md:gap-1">
               {NAME.split("").map((ch, i) => (
                 <motion.span
                   key={i}
@@ -83,7 +83,7 @@ const Loader = () => {
                     delay: 0.3 + i * 0.06,
                     ease: "easeOut",
                   }}
-                  className={`text-2xl md:text-4xl font-bold tracking-[0.2em] ${
+                  className={`text-xl sm:text-2xl md:text-4xl font-bold tracking-[0.14em] sm:tracking-[0.2em] ${
                     ch === " " ? "w-2 md:w-3" : "gradient-text"
                   }`}
                 >
@@ -93,7 +93,7 @@ const Loader = () => {
             </div>
 
             {/* progress bar */}
-            <div className="relative w-56 h-[3px] rounded-full bg-muted overflow-hidden">
+            <div className="relative w-44 sm:w-56 h-[3px] rounded-full bg-muted overflow-hidden">
               <motion.div
                 className="absolute inset-y-0 left-0 gradient-primary rounded-full"
                 initial={{ width: "0%" }}
@@ -106,7 +106,7 @@ const Loader = () => {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 1 }}
-              className="text-xs uppercase tracking-[0.4em] text-muted-foreground"
+              className="text-[10px] sm:text-xs uppercase tracking-[0.28em] sm:tracking-[0.4em] text-muted-foreground text-center"
             >
               Crafting experience
             </motion.p>

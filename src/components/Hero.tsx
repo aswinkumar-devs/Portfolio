@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { TypeAnimation } from "react-type-animation";
-import { Download, Mail, FileText, X, Terminal, Layers } from "lucide-react";
+import { Download, Mail, FileText, X, Terminal, Layers, ExternalLink } from "lucide-react";
 import { useState, useRef } from "react";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
 import { toast } from "sonner";
@@ -64,30 +64,46 @@ const Hero = () => {
   return (
     <section
       id="home"
-      className="relative min-h-screen flex items-center justify-center px-4 pt-24 pb-24 sm:px-6 lg:pb-0 overflow-hidden"
+      className="relative min-h-screen flex items-center justify-center px-3.5 pt-20 pb-24 sm:px-6 sm:pt-24 lg:pb-0 overflow-hidden"
     >
       {/* organic morphing blob */}
       <div className="hero-blob" aria-hidden="true" />
 
 
-      <div className="relative z-10 w-full max-w-6xl mx-auto grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+      <div className="relative z-10 w-full max-w-6xl mx-auto grid lg:grid-cols-2 gap-7 sm:gap-8 lg:gap-12 items-center">
         <motion.div
           initial={{ opacity: 0, x: -40 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.7 }}
-          className="text-center lg:text-left hero-glass min-w-0 p-2 sm:p-6 md:p-10"
+          className="relative text-center lg:text-left hero-glass min-w-0 p-5 sm:p-6 md:p-10 max-sm:border max-sm:border-primary/20 max-sm:shadow-card"
         >
-          <span className="inline-block px-4 py-1 rounded-full glass text-xs uppercase tracking-widest text-primary dark:text-accent mb-6">
+          {/* Mobile-only top shimmer edge */}
+          <span
+            aria-hidden="true"
+            className="sm:hidden pointer-events-none absolute inset-x-8 top-0 h-[1.5px] bg-gradient-to-r from-transparent via-primary/80 to-transparent"
+          />
+          {/* Mobile-only live availability telemetry strip */}
+          <div className="sm:hidden flex items-center justify-between gap-2 mb-3.5 pb-2.5 border-b border-border/40 text-[10px] font-mono">
+            <span className="inline-flex items-center gap-1.5 text-emerald-500 font-semibold">
+              <span className="relative flex h-2 w-2">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
+              </span>
+              OPEN TO WORK
+            </span>
+            <span className="text-muted-foreground">B.E. CSE • CGPA 8.41</span>
+          </div>
+          <span className="hidden sm:inline-block px-4 py-1 rounded-full glass text-xs uppercase tracking-widest text-primary dark:text-accent mb-6">
             👋 Welcome to my portfolio
           </span>
-          <h1 className="text-3xl sm:text-4xl md:text-5xl xl:text-6xl font-bold leading-tight mb-4 overflow-visible">
+          <h1 className="text-[2rem] sm:text-4xl md:text-5xl xl:text-6xl font-bold leading-tight mb-3 sm:mb-4 overflow-visible">
             <span className="block">Hi, I'm</span>
-            <span className="gradient-text inline-block overflow-visible cursor-default sm:pr-[0.25em] pb-3 leading-[1.25]">
+            <span className="gradient-text inline-block overflow-visible cursor-default sm:pr-[0.25em] pb-2 sm:pb-3 leading-[1.25]">
               Aswin Kumar M
             </span>
           </h1>
 
-          <h2 className="text-lg sm:text-2xl md:text-3xl font-medium text-muted-foreground mb-4 sm:mb-6 min-h-[3.5rem] sm:min-h-[2.5rem] flex flex-wrap items-center justify-center lg:justify-start">
+          <h2 className="text-lg sm:text-2xl md:text-3xl font-medium text-muted-foreground mb-3.5 sm:mb-6 min-h-[3.25rem] sm:min-h-[2.5rem] flex flex-wrap items-center justify-center lg:justify-start">
             <span className="text-foreground/80">I'm a&nbsp;</span>
             <TypeAnimation
               sequence={[
@@ -104,28 +120,28 @@ const Hero = () => {
               cursor={false}
               className="gradient-text font-semibold"
             />
-            <span className="typed-cursor h-7 md:h-8" aria-hidden="true" />
+            <span className="typed-cursor h-6 sm:h-7 md:h-8" aria-hidden="true" />
           </h2>
-          <p className="text-base sm:text-lg text-muted-foreground max-w-xl mx-auto lg:mx-0 mb-6 sm:mb-8">
+          <p className="text-[15px] sm:text-lg leading-relaxed text-muted-foreground max-w-xl mx-auto lg:mx-0 mb-5 sm:mb-8">
             💻 B.E. CSE student passionate about developing scalable software solutions using Core Java, J2EE, and modern web technologies while transforming innovative ideas into efficient real-world applications.
           </p>
 
-          <div className="flex flex-wrap gap-3 sm:gap-4 justify-center lg:justify-start">
+          <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-3 sm:gap-4 justify-center lg:justify-start">
             <button
               onClick={() => scrollTo("contact")}
-              className="px-6 py-3 rounded-full gradient-primary text-primary-foreground font-medium shadow-glow hover:scale-105 transition-smooth flex items-center gap-2"
+              className="px-4 py-3 text-sm sm:text-base sm:px-6 sm:py-3 rounded-2xl sm:rounded-full gradient-primary text-primary-foreground font-semibold sm:font-medium shadow-glow hover:scale-105 active:scale-95 transition-smooth flex items-center justify-center gap-2"
             >
               <Mail size={18} /> Hire Me
             </button>
             <button
               onClick={handleResumeClick}
-              className="px-6 py-3 rounded-full glass font-medium hover:bg-primary/10 transition-smooth flex items-center gap-2"
+              className="px-4 py-3 text-sm sm:text-base sm:px-6 sm:py-3 rounded-2xl sm:rounded-full glass max-sm:border max-sm:border-primary/25 font-semibold sm:font-medium hover:bg-primary/10 active:scale-95 transition-smooth flex items-center justify-center gap-2"
             >
               <FileText size={18} /> Resume
             </button>
           </div>
 
-          <div className="flex gap-4 mt-6 sm:mt-8 justify-center lg:justify-start">
+          <div className="flex gap-3.5 sm:gap-4 mt-5 sm:mt-8 justify-center lg:justify-start">
             <a
               href="https://www.linkedin.com/in/aswin-kumar-backend-developer/"
               target="_blank"
@@ -158,10 +174,15 @@ const Hero = () => {
           initial={{ opacity: 0, scale: 0.72, y: 54, rotateY: -16 }}
           animate={{ opacity: 1, scale: 1, y: 0, rotateY: 0 }}
           transition={{ type: "spring", stiffness: 92, damping: 13, delay: 0.2 }}
-          className="relative flex justify-center"
+          className="relative flex justify-center mt-2 mb-4 sm:mt-0 sm:mb-0"
           style={{ perspective: 1200 }}
         >
-          <div className="relative w-60 h-[17.6rem] sm:w-[17rem] sm:h-[19.8rem] md:w-80 md:h-[24rem]">
+          <div className="relative w-56 h-[16.25rem] sm:w-[17rem] sm:h-[19.8rem] md:w-80 md:h-[24rem]">
+            {/* Mobile-only HUD corner brackets */}
+            <div aria-hidden="true" className="sm:hidden pointer-events-none absolute -inset-2.5 z-20">
+              <span className="absolute top-0 left-0 w-4 h-4 border-t-2 border-l-2 border-primary/70 rounded-tl-lg" />
+              <span className="absolute bottom-0 right-0 w-4 h-4 border-b-2 border-r-2 border-primary/70 rounded-br-lg" />
+            </div>
             <motion.div
               aria-hidden="true"
               animate={{ scale: [0.94, 1.04, 0.94], opacity: [0.35, 0.58, 0.35] }}
@@ -247,7 +268,7 @@ const Hero = () => {
 
       <button
         onClick={() => scrollTo("about")}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 z-30 p-3 group cursor-pointer"
+        className="absolute bottom-4 sm:bottom-8 left-1/2 -translate-x-1/2 z-30 p-2.5 sm:p-3 scale-90 sm:scale-100 group cursor-pointer"
         aria-label="Scroll down"
       >
         <span className="block w-7 h-11 rounded-full border-2 border-muted-foreground/60 group-hover:border-primary transition-colors relative">
@@ -260,7 +281,7 @@ const Hero = () => {
       </button>
 
       <Dialog open={resumeOpen} onOpenChange={setResumeOpen}>
-        <DialogContent className="max-w-4xl w-[95vw] h-[88vh] p-0 overflow-hidden flex flex-col gap-0 border border-primary/40 bg-background/95 shadow-[0_0_60px_hsl(var(--primary)/0.35)] rounded-2xl [&>button]:hidden">
+        <DialogContent className="max-w-4xl w-[96vw] sm:w-[95vw] h-[86dvh] sm:h-[88vh] p-0 overflow-hidden flex flex-col gap-0 border border-primary/40 bg-background/95 shadow-[0_0_60px_hsl(var(--primary)/0.35)] rounded-2xl [&>button]:hidden">
           <div className="flex shrink-0 items-center justify-between gap-2 sm:gap-3 px-3 py-2.5 sm:px-6 sm:py-4 border-b border-primary/25">
             <div className="flex items-center gap-2 sm:gap-3 min-w-0">
               <img
@@ -288,12 +309,23 @@ const Hero = () => {
               </a>
               <button
                 onClick={() => setResumeOpen(false)}
-                className="p-1.5 sm:p-2 rounded-full text-muted-foreground hover:text-primary hover:bg-primary/10 transition-smooth"
+                className="p-2 rounded-full text-muted-foreground hover:text-primary hover:bg-primary/10 transition-smooth"
                 aria-label="Close resume"
               >
                 <X size={18} className="sm:size-5" />
               </button>
             </div>
+          </div>
+          <div className="sm:hidden flex items-center justify-between gap-2 px-3 py-2 bg-primary/10 border-b border-primary/20 text-[11px] text-muted-foreground">
+            <span className="truncate">Preview not showing on mobile?</span>
+            <a
+              href="/resume.pdf"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1 font-semibold text-primary shrink-0"
+            >
+              Open PDF <ExternalLink size={12} />
+            </a>
           </div>
           <iframe
             src="/resume.pdf#view=FitH"

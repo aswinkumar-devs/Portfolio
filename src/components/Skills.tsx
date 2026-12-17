@@ -123,26 +123,173 @@ const Skills = () => {
   const [instant] = useState(
     () => typeof window !== "undefined" && sessionStorage.getItem("portfolio:returnToSkills") === "1",
   );
+  const [mobileCat, setMobileCat] = useState<string>("All");
+  const totalSkills = categories.reduce((acc, c) => acc + c.skills.length, 0);
+  const activeMobileCategories =
+    mobileCat === "All" ? categories : categories.filter((c) => c.title === mobileCat);
 
   return (
-  <section id="skills" className="relative py-16 px-4 sm:py-24 sm:px-6 scroll-mt-20 overflow-hidden skills-grid-bg">
+  <section id="skills" className="relative py-12 px-4 sm:py-24 sm:px-6 scroll-mt-16 sm:scroll-mt-20 overflow-hidden skills-grid-bg">
     <div className="relative z-10 max-w-6xl mx-auto">
       <motion.div
         initial={instant ? false : { opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: false, amount: 0.3 }}
         transition={{ duration: 0.5 }}
-        className="text-center mb-14"
+        className="text-center mb-8 sm:mb-14"
       >
-        <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4">
+        <h2 className="text-[1.75rem] leading-tight sm:text-4xl md:text-5xl font-bold mb-3 sm:mb-4">
           <span className="gradient-text">My Stack</span>
         </h2>
-        <p className="text-muted-foreground max-w-2xl mx-auto">
+        <p className="text-sm sm:text-base text-muted-foreground max-w-2xl mx-auto">
           A curated selection of technologies I use to build high-performance applications.
         </p>
       </motion.div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-8">
+      {/* Mobile-only Interactive Stack Deck (Horizontal Strips in "All", 3-Col Bento on Filter) */}
+      <div className="sm:hidden space-y-4">
+        <div className="flex overflow-x-auto gap-2 pb-1 -mx-4 px-4 no-scrollbar">
+          <button
+            type="button"
+            onClick={() => setMobileCat("All")}
+            className={`shrink-0 px-3.5 py-2 rounded-full text-xs font-semibold transition-all flex items-center gap-1.5 ${
+              mobileCat === "All"
+                ? "gradient-primary text-primary-foreground shadow-glow"
+                : "glass border border-border/60 text-muted-foreground"
+            }`}
+          >
+            <span>All</span>
+            <span className="font-mono text-[10px] opacity-80">{totalSkills}</span>
+          </button>
+          {categories.map((cat) => {
+            const isActive = mobileCat === cat.title;
+            const shortTitle =
+              cat.title === "Backend & Frameworks"
+                ? "Backend"
+                : cat.title === "Concurrency & Architecture"
+                ? "Architecture"
+                : cat.title === "Frontend & Tools"
+                ? "Frontend & Tools"
+                : cat.title;
+            return (
+              <button
+                key={`tab-${cat.title}`}
+                type="button"
+                onClick={() => setMobileCat(cat.title)}
+                className={`shrink-0 px-3.5 py-2 rounded-full text-xs font-semibold transition-all flex items-center gap-1.5 ${
+                  isActive
+                    ? "gradient-primary text-primary-foreground shadow-glow"
+                    : "glass border border-border/60 text-muted-foreground"
+                }`}
+              >
+                <span>{shortTitle}</span>
+                <span className="font-mono text-[10px] opacity-80">{cat.skills.length}</span>
+              </button>
+            );
+          })}
+        </div>
+
+        {mobileCat === "All" ? (
+          <div className="space-y-3">
+            {categories.map((cat, idx) => (
+              <div
+                key={`strip-${cat.title}`}
+                className="glass mobile-card-shine rounded-2xl p-3.5 border border-border/60"
+              >
+                <div className="flex items-center justify-between mb-2.5">
+                  <div className="flex items-center gap-2">
+                    <span className="block w-1 h-4 rounded-full gradient-primary" />
+                    <h3 className="text-[11px] font-bold uppercase tracking-[0.14em] text-foreground">
+                      {cat.title}
+                    </h3>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setMobileCat(cat.title)}
+                    className="text-[10px] font-mono text-primary font-semibold"
+                  >
+                    0{idx + 1} • View grid →
+                  </button>
+                </div>
+                <div className="flex overflow-x-auto snap-x gap-2 pb-0.5 no-scrollbar">
+                  {cat.skills.map((s) => {
+                    const Icon = s.icon;
+                    return (
+                      <div
+                        key={`m-${s.name}`}
+                        className="snap-start shrink-0 min-w-[82px] rounded-xl border border-border/70 bg-background/50 px-2.5 py-2.5 flex flex-col items-center justify-center gap-1.5 relative overflow-hidden"
+                      >
+                        <span
+                          aria-hidden="true"
+                          className="pointer-events-none absolute -top-3 w-10 h-10 rounded-full opacity-20 blur-md"
+                          style={{ backgroundColor: s.color }}
+                        />
+                        <Icon
+                          className="w-6 h-6 relative z-10"
+                          style={{ color: s.color, filter: `drop-shadow(0 0 6px ${s.color}55)` }}
+                        />
+                        <span className="relative z-10 text-[10px] font-semibold uppercase tracking-wide text-center leading-tight text-foreground/85 whitespace-nowrap">
+                          {s.name}
+                        </span>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            ))}
+          </div>
+        ) : (
+          activeMobileCategories.map((cat) => (
+            <div
+              key={`grid-${cat.title}`}
+              className="glass mobile-card-shine rounded-2xl p-4 border border-primary/25"
+            >
+              <div className="flex items-center justify-between mb-3.5">
+                <div className="flex items-center gap-2.5">
+                  <span className="block w-1 h-5 rounded-full gradient-primary" />
+                  <h3 className="text-xs font-bold uppercase tracking-[0.15em] text-foreground">
+                    {cat.title}
+                  </h3>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setMobileCat("All")}
+                  className="text-[10px] font-mono text-primary font-semibold"
+                >
+                  All stacks
+                </button>
+              </div>
+              <div className="grid grid-cols-3 gap-2.5">
+                {cat.skills.map((s) => {
+                  const Icon = s.icon;
+                  return (
+                    <div
+                      key={`mg-${s.name}`}
+                      className="rounded-xl border border-border/70 bg-background/50 p-3 min-h-[80px] flex flex-col items-center justify-center gap-2 relative overflow-hidden"
+                    >
+                      <span
+                        aria-hidden="true"
+                        className="pointer-events-none absolute -top-3 w-12 h-12 rounded-full opacity-20 blur-md"
+                        style={{ backgroundColor: s.color }}
+                      />
+                      <Icon
+                        className="w-7 h-7 relative z-10"
+                        style={{ color: s.color, filter: `drop-shadow(0 0 8px ${s.color}55)` }}
+                      />
+                      <span className="relative z-10 text-[10px] font-semibold uppercase tracking-wide text-center leading-tight text-foreground/85">
+                        {s.name}
+                      </span>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          ))
+        )}
+      </div>
+
+      {/* Desktop / Tablet Grid (Unchanged System View) */}
+      <div className="hidden sm:grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-8">
         {categories.map((cat, ci) => (
           <motion.div
             key={cat.title}
@@ -152,7 +299,7 @@ const Skills = () => {
             transition={{ duration: 0.5, delay: ci * 0.06 }}
             className="glass min-w-0 rounded-2xl p-4 sm:p-6 border border-border"
           >
-            <div className="flex items-center gap-3 mb-5">
+            <div className="flex items-center gap-3 mb-4 sm:mb-5">
               <span className="block w-1 h-5 rounded-full gradient-primary" />
               <h3 className="text-xs font-bold uppercase tracking-[0.18em] text-foreground">
                 {cat.title}
@@ -173,13 +320,13 @@ const Skills = () => {
                     key={s.name}
                     variants={item}
                     whileHover={{ y: -3, scale: 1.04 }}
-                    className="rounded-xl border border-border bg-background/40 min-w-0 p-2 sm:p-3 flex flex-col items-center justify-center gap-2 transition-smooth hover:border-primary/50"
+                    className="rounded-xl border border-border bg-background/40 min-w-0 min-h-[76px] sm:min-h-0 p-2.5 sm:p-3 flex flex-col items-center justify-center gap-2 transition-smooth hover:border-primary/50"
                   >
                     <Icon
-                      size={32}
+                      className="w-7 h-7 sm:w-8 sm:h-8"
                       style={{ color: s.color, filter: `drop-shadow(0 0 8px ${s.color}55)` }}
                     />
-                    <span className="text-[10px] font-medium uppercase tracking-wide text-center leading-tight text-muted-foreground">
+                    <span className="text-[10.5px] sm:text-[10px] font-medium uppercase tracking-wide text-center leading-tight text-muted-foreground">
                       {s.name}
                     </span>
                   </motion.div>
@@ -190,11 +337,11 @@ const Skills = () => {
         ))}
       </div>
 
-      <div className="mt-14 flex flex-col items-center gap-3">
+      <div className="mt-10 sm:mt-14 flex flex-col items-center gap-3">
         <Link
           to="/skills-universe"
           onClick={() => sessionStorage.setItem("portfolio:scrollY", String(window.scrollY))}
-          className="group relative inline-flex items-center gap-2 sm:gap-3 px-4 sm:px-8 py-2.5 sm:py-3.5 rounded-full text-xs sm:text-sm font-semibold tracking-wider uppercase overflow-hidden transition-all duration-300 hover:scale-105 max-w-full"
+          className="group relative inline-flex items-center gap-2 sm:gap-3 px-4 sm:px-8 py-3 sm:py-3.5 rounded-2xl sm:rounded-full text-xs sm:text-sm font-semibold tracking-wider uppercase overflow-hidden transition-all duration-300 hover:scale-105 max-w-full"
           style={{
             background: "linear-gradient(135deg, rgba(0, 240, 255, 0.12) 0%, rgba(255, 0, 85, 0.12) 100%)",
             border: "1px solid rgba(0, 240, 255, 0.45)",
@@ -209,7 +356,7 @@ const Skills = () => {
               boxShadow: "0 0 35px rgba(0, 240, 255, 0.6), inset 0 0 25px rgba(255, 0, 85, 0.4)",
             }}
           />
-          <span className="relative flex flex-wrap sm:flex-nowrap items-center justify-center gap-1.5 sm:gap-2.5 text-foreground font-mono font-bold tracking-wider sm:tracking-widest text-[11px] sm:text-sm">
+          <span className="relative flex flex-wrap sm:flex-nowrap items-center justify-center gap-1.5 sm:gap-2.5 text-foreground font-mono font-bold tracking-wider sm:tracking-widest text-[10.5px] sm:text-sm">
             <Network size={15} className="text-[#00f0ff] animate-pulse" />
             <span className="text-[#00f0ff] drop-shadow-[0_0_8px_#00f0ff]">SPIDER-VERSE WEB</span>
             <span className="text-muted-foreground/50 hidden sm:inline">//</span>

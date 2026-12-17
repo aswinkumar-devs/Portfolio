@@ -1085,7 +1085,8 @@ export function useRobotStunt(onReturnToIdle?: () => void) {
       const s = stateRef.current;
       s.W = window.innerWidth;
       s.H = window.innerHeight;
-      s.homePos = { x: 88, y: s.H - 96 };
+      const half = s.W < 640 ? 54 : 88;
+      s.homePos = { x: half, y: s.H - (8 + half) };
 
       const cv = canvasRef.current;
       if (cv) {

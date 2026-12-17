@@ -424,6 +424,15 @@
     }
   }
   @media (max-width: 640px) {
+    a, button {
+      -webkit-tap-highlight-color: transparent;
+    }
+    .hero-blob {
+      top: 8%;
+      right: 14%;
+      width: 72vw;
+      height: 72vw;
+    }
     #home .hero-glass,
     #why-hire-me .hero-glass {
       mask-image: none;
@@ -438,9 +447,13 @@
     #contact textarea {
       font-size: 16px;
     }
-    .robopet-shell {
-      transform: scale(0.65);
-      transform-origin: bottom left;
+    .mobile-card-shine {
+      background: linear-gradient(
+        135deg,
+        hsl(var(--primary) / 0.12) 0%,
+        transparent 45%,
+        hsl(var(--accent) / 0.08) 100%
+      );
     }
   }
 }

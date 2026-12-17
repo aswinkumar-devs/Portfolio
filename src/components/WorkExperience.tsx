@@ -18,6 +18,7 @@ import {
   ArrowDown,
   Compass,
   Download,
+  ExternalLink,
   X,
 } from "lucide-react";
 import Section from "./Section";
@@ -341,8 +342,16 @@ const WorkExperience = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: false, amount: 0.2 }}
           transition={{ duration: 0.5 }}
-          className="relative overflow-hidden rounded-3xl border border-slate-200/80 dark:border-white/[0.08] bg-white/60 dark:bg-card/50 backdrop-blur-xl p-5 sm:p-7 shadow-card transition-all duration-300 hover:border-slate-300 dark:hover:border-white/[0.14]"
+          className="relative overflow-hidden rounded-2xl sm:rounded-3xl border border-slate-200/80 dark:border-white/[0.08] bg-white/60 dark:bg-card/50 backdrop-blur-xl p-4 sm:p-7 shadow-card transition-all duration-300 hover:border-slate-300 dark:hover:border-white/[0.14]"
         >
+          {/* Mobile-only top dynamic domain color bar */}
+          <div
+            aria-hidden="true"
+            className="sm:hidden pointer-events-none absolute inset-x-0 top-0 h-[3px] transition-colors duration-500"
+            style={{
+              background: `linear-gradient(90deg, transparent, ${domainAccent}, transparent)`,
+            }}
+          />
           {/* Subtle Ambient Glow */}
           <div
             aria-hidden="true"
@@ -371,16 +380,18 @@ const WorkExperience = () => {
           </div>
 
           {/* Role Header */}
-          <div className="relative z-10 flex items-start gap-3.5 mb-5">
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl gradient-primary text-primary-foreground shadow-glow">
-              <Briefcase size={20} />
+          <div className="relative z-10 flex items-start gap-3 sm:gap-3.5 mb-4 sm:mb-5">
+            <div className="flex h-10 w-10 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-xl gradient-primary text-primary-foreground shadow-glow">
+              <Briefcase size={18} className="sm:hidden" />
+              <Briefcase size={20} className="hidden sm:inline" />
             </div>
             <div className="flex-1 min-w-0">
-              <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground">
+              <h3 className="text-lg sm:text-2xl font-bold tracking-tight text-foreground leading-snug">
                 Trainee Software Engineer
               </h3>
-              <p className="text-sm font-semibold text-primary dark:text-accent flex items-center gap-1.5 mt-0.5">
-                <Building2 size={15} className="shrink-0" />
+              <p className="text-xs sm:text-sm font-semibold text-primary dark:text-accent flex items-center gap-1.5 mt-0.5">
+                <Building2 size={14} className="shrink-0 sm:hidden" />
+                <Building2 size={15} className="shrink-0 hidden sm:inline" />
                 Sterna Security Solutions
               </p>
             </div>
@@ -399,7 +410,7 @@ const WorkExperience = () => {
             </div>
 
             {/* Clean Segmented Tab Control (Theme-Adaptive) */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-1 sm:gap-1.5 p-1 rounded-2xl bg-slate-100/90 dark:bg-white/[0.03] border border-slate-200/80 dark:border-white/[0.08] mb-3">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 p-1 rounded-2xl bg-slate-100/90 dark:bg-white/[0.03] border border-slate-200/80 dark:border-white/[0.08] mb-3">
               {ARCHITECTURE_DOMAINS.map((domain) => {
                 const isActive = activeDomain === domain.id;
                 const Icon = domain.icon;
@@ -409,14 +420,14 @@ const WorkExperience = () => {
                     key={domain.id}
                     type="button"
                     onClick={() => setActiveDomain(domain.id)}
-                    className={`relative flex items-center gap-1.5 sm:gap-2 rounded-xl px-2 py-1.5 sm:px-2.5 sm:py-2 text-left transition-all duration-200 ${
+                    className={`relative flex min-h-[44px] sm:min-h-0 items-center gap-2 rounded-xl px-2.5 py-2 text-left transition-all duration-200 ${
                       isActive
                         ? "bg-white dark:bg-white/[0.08] text-slate-900 dark:text-foreground shadow-sm border border-slate-200/90 dark:border-white/[0.12]"
                         : "text-slate-600 dark:text-muted-foreground hover:text-slate-900 dark:hover:text-foreground hover:bg-white/60 dark:hover:bg-white/[0.04] border border-transparent"
                     }`}
                   >
                     <div
-                      className="flex h-5 w-5 sm:h-6 sm:w-6 shrink-0 items-center justify-center rounded-lg transition-transform duration-200"
+                      className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg transition-transform duration-200"
                       style={{
                         backgroundColor: `${accent}18`,
                         color: accent,
@@ -425,11 +436,11 @@ const WorkExperience = () => {
                       <Icon size={13} className="sm:size-3.5" />
                     </div>
                     <div className="min-w-0 flex-1">
-                      <div className="text-[10px] sm:text-[11px] font-semibold truncate leading-tight">
+                      <div className="text-[11px] font-semibold truncate leading-tight">
                         {domain.name}
                       </div>
                       <div
-                        className="text-[8.5px] sm:text-[9px] font-mono leading-none mt-0.5 truncate font-bold"
+                        className="text-[9px] font-mono leading-none mt-0.5 truncate font-bold"
                         style={{ color: accent }}
                       >
                         {domain.badge}
@@ -448,28 +459,36 @@ const WorkExperience = () => {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -6 }}
                 transition={{ duration: 0.2 }}
-                className="rounded-2xl bg-white/70 dark:bg-white/[0.02] border border-slate-200/80 dark:border-white/[0.06] p-4 backdrop-blur-md shadow-sm dark:shadow-none"
+                className="rounded-2xl bg-white/70 dark:bg-white/[0.02] border border-slate-200/80 dark:border-white/[0.06] p-3.5 sm:p-4 backdrop-blur-md shadow-sm dark:shadow-none"
               >
-                <div className="flex items-center gap-2 text-xs font-medium text-foreground/90 mb-3">
-                  <Zap size={13} style={{ color: domainAccent }} />
+                <div className="flex items-start sm:items-center gap-2 text-xs font-medium text-foreground/90 mb-3">
+                  <Zap size={13} className="shrink-0 mt-0.5 sm:mt-0" style={{ color: domainAccent }} />
                   <span>{selectedDomain.summary}</span>
                 </div>
 
                 {/* Sub-capabilities 2x2 Grid */}
                 <div className="grid sm:grid-cols-2 gap-2.5 pt-2 border-t border-slate-200/60 dark:border-white/[0.04]">
-                  {selectedDomain.capabilities.map((cap) => (
+                  {selectedDomain.capabilities.map((cap, capIdx) => (
                     <div
                       key={cap.title}
-                      className="flex items-start gap-2.5 rounded-xl bg-slate-50/80 dark:bg-white/[0.02] hover:bg-white dark:hover:bg-white/[0.05] p-2.5 transition-colors border border-slate-200/60 dark:border-white/[0.04] hover:border-slate-300 dark:hover:border-white/[0.08]"
+                      className="relative flex items-start gap-2.5 rounded-xl bg-slate-50/80 dark:bg-white/[0.02] hover:bg-white dark:hover:bg-white/[0.05] p-2.5 transition-colors border border-slate-200/60 dark:border-white/[0.04] hover:border-slate-300 dark:hover:border-white/[0.08]"
                     >
                       <CheckCircle2
                         size={14}
                         className="shrink-0 mt-0.5"
                         style={{ color: domainAccent }}
                       />
-                      <div className="min-w-0">
-                        <div className="font-semibold text-foreground text-xs leading-tight">
-                          {cap.title}
+                      <div className="min-w-0 flex-1">
+                        <div className="flex items-center justify-between gap-2">
+                          <div className="font-semibold text-foreground text-xs leading-tight">
+                            {cap.title}
+                          </div>
+                          <span
+                            className="sm:hidden text-[9px] font-mono font-bold opacity-60 shrink-0"
+                            style={{ color: domainAccent }}
+                          >
+                            0{capIdx + 1}
+                          </span>
                         </div>
                         <div className="text-[11px] text-muted-foreground leading-relaxed mt-0.5">
                           {cap.detail}
@@ -510,8 +529,13 @@ const WorkExperience = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: false, amount: 0.2 }}
           transition={{ duration: 0.4 }}
-          className="group relative overflow-hidden rounded-3xl border border-slate-200/80 dark:border-white/[0.08] bg-white/60 dark:bg-card/50 p-5 sm:p-6 backdrop-blur-xl shadow-card transition-all duration-300 hover:border-slate-300 dark:hover:border-white/[0.14]"
+          className="group relative overflow-hidden rounded-2xl sm:rounded-3xl border border-slate-200/80 dark:border-white/[0.08] bg-white/60 dark:bg-card/50 p-4 sm:p-6 backdrop-blur-xl shadow-card transition-all duration-300 hover:border-slate-300 dark:hover:border-white/[0.14]"
         >
+          {/* Mobile-only top accent line */}
+          <div
+            aria-hidden="true"
+            className="sm:hidden pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-primary/80 to-transparent"
+          />
           {/* Subtle Ambient Glow Accent */}
           <div
             aria-hidden="true"
@@ -559,11 +583,11 @@ const WorkExperience = () => {
             </div>
 
             {/* Quick Actions (Let's Connect + Direct-Click Dual-Action Resume) */}
-            <div className="flex items-center gap-2.5 shrink-0 self-start md:self-center">
+            <div className="grid grid-cols-2 sm:flex w-full sm:w-auto items-center gap-2.5 shrink-0 sm:self-start md:self-center">
               <Button
                 asChild
                 size="sm"
-                className="gradient-primary text-primary-foreground text-xs font-semibold shadow-glow gap-1.5 h-9 px-4 rounded-xl transition-all hover:scale-105 active:scale-95"
+                className="gradient-primary text-primary-foreground text-xs font-semibold shadow-glow gap-1.5 h-10 sm:h-9 px-4 rounded-xl transition-all hover:scale-105 active:scale-95"
               >
                 <a href="#contact">
                   <Send size={13} />
@@ -576,7 +600,7 @@ const WorkExperience = () => {
                 onClick={handleResumeClick}
                 variant="outline"
                 size="sm"
-                className="text-xs font-semibold gap-1.5 h-9 px-4 rounded-xl border-slate-200/90 dark:border-white/[0.12] bg-white/90 dark:bg-white/[0.04] text-foreground hover:bg-slate-100 dark:hover:bg-white/[0.08] shadow-sm transition-all hover:scale-105 active:scale-95"
+                className="text-xs font-semibold gap-1.5 h-10 sm:h-9 px-4 rounded-xl border-slate-200/90 dark:border-white/[0.12] bg-white/90 dark:bg-white/[0.04] text-foreground hover:bg-slate-100 dark:hover:bg-white/[0.08] shadow-sm transition-all hover:scale-105 active:scale-95"
               >
                 <FileText size={13} className="text-primary" />
                 <span>Resume</span>
@@ -587,7 +611,7 @@ const WorkExperience = () => {
 
         {/* ================= RESUME PREVIEW MODAL (SHOW & DOWNLOAD) ================= */}
         <Dialog open={resumeOpen} onOpenChange={setResumeOpen}>
-          <DialogContent className="max-w-4xl w-[95vw] h-[88vh] p-0 overflow-hidden flex flex-col gap-0 border border-primary/40 bg-background/95 shadow-[0_0_60px_hsl(var(--primary)/0.35)] rounded-2xl [&>button]:hidden z-50">
+          <DialogContent className="max-w-4xl w-[96vw] sm:w-[95vw] h-[86dvh] sm:h-[88vh] p-0 overflow-hidden flex flex-col gap-0 border border-primary/40 bg-background/95 shadow-[0_0_60px_hsl(var(--primary)/0.35)] rounded-2xl [&>button]:hidden z-50">
             <div className="flex shrink-0 items-center justify-between gap-2 sm:gap-3 px-3 py-2.5 sm:px-6 sm:py-4 border-b border-primary/25">
               <div className="flex items-center gap-2 sm:gap-3 min-w-0">
                 <img
@@ -616,12 +640,23 @@ const WorkExperience = () => {
                 </a>
                 <button
                   onClick={() => setResumeOpen(false)}
-                  className="p-1.5 sm:p-2 rounded-full text-muted-foreground hover:text-primary hover:bg-primary/10 transition-smooth"
+                  className="p-2 rounded-full text-muted-foreground hover:text-primary hover:bg-primary/10 transition-smooth"
                   aria-label="Close resume"
                 >
                   <X size={18} className="sm:size-5" />
                 </button>
               </div>
+            </div>
+            <div className="sm:hidden flex items-center justify-between gap-2 px-3 py-2 bg-primary/10 border-b border-primary/20 text-[11px] text-muted-foreground">
+              <span className="truncate">Preview not showing on mobile?</span>
+              <a
+                href="/resume.pdf"
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1 font-semibold text-primary shrink-0"
+              >
+                Open PDF <ExternalLink size={12} />
+              </a>
             </div>
             <iframe
               src="/resume.pdf#view=FitH"

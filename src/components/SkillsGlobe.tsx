@@ -229,7 +229,7 @@ export default function SkillsGlobe() {
 
       // 2. Project 3D nodes
       const isMobile = window.innerWidth < 768;
-      const mobileScaleFactor = isMobile ? 0.74 : 1.0;
+      const mobileScaleFactor = isMobile ? 1.02 : 1.0;
 
       for (let i = 0; i < BASE_NODES.length; i++) {
         const n = BASE_NODES[i];
@@ -488,6 +488,7 @@ export default function SkillsGlobe() {
         const localX = cx - (rect.left + rect.width / 2);
         const localY = cy - (rect.top + rect.height / 2);
         shockwavesRef.current.push({ x: localX, y: localY, time: performance.now() });
+        setSelectedIdx(null);
       }
     };
 
@@ -542,7 +543,7 @@ export default function SkillsGlobe() {
   return (
     <div
       ref={wrapRef}
-      className="relative select-none cursor-grab active:cursor-grabbing touch-none flex items-center justify-center overflow-visible"
+      className="relative select-none cursor-grab active:cursor-grabbing touch-none flex items-center justify-center overflow-visible max-sm:!max-w-[min(92vw,68dvh)] max-sm:!max-h-[min(92vw,68dvh)]"
       style={{
         width: size,
         height: size,
@@ -583,9 +584,14 @@ export default function SkillsGlobe() {
               onClick={(e) => {
                 e.stopPropagation();
                 setSelectedIdx(idx);
+                if (window.innerWidth < 768) {
+                  setHoveredIdx(null);
+                  hoveredIdxRef.current = null;
+                }
                 triggerNodeShockwave(idx);
               }}
               onMouseEnter={() => {
+                if (window.innerWidth < 768) return;
                 setHoveredIdx(idx);
                 hoveredIdxRef.current = idx;
               }}
@@ -687,7 +693,7 @@ export default function SkillsGlobe() {
       {/* Floating Spider-Verse Timeline Inspector HUD (Bottom Card) */}
       {activeNode && (
         <div
-          className={`absolute -bottom-14 sm:-bottom-14 left-1/2 -translate-x-1/2 pointer-events-none z-30 flex items-center gap-2 sm:gap-3 rounded-lg border px-2.5 py-1.5 sm:px-4 sm:py-2 shadow-2xl backdrop-blur-md max-w-[94%] overflow-hidden text-ellipsis ${
+          className={`absolute -bottom-11 sm:-bottom-14 left-1/2 -translate-x-1/2 pointer-events-none z-30 flex items-center gap-2 sm:gap-3 rounded-lg border px-2.5 py-1.5 sm:px-4 sm:py-2 shadow-2xl backdrop-blur-md w-max max-w-[94vw] sm:max-w-[94%] overflow-hidden text-ellipsis ${
             isBright
               ? "border-slate-300 bg-white/95 text-slate-900 shadow-slate-300/60"
               : "border-[#ff0055]/70 bg-slate-950/95 text-white shadow-[0_0_25px_rgba(255,0,85,0.4),0_0_40px_rgba(0,240,255,0.3)]"

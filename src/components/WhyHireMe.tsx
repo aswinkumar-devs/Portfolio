@@ -272,7 +272,7 @@ const WhyHireMe = () => {
 
         {/* Carousel */}
         <div
-          className="hire-carousel overflow-hidden px-2 md:px-10 py-6"
+          className="hire-carousel overflow-hidden px-1 sm:px-2 md:px-10 py-4 sm:py-6"
           ref={emblaRef}
           style={{
             maskImage:
@@ -281,33 +281,40 @@ const WhyHireMe = () => {
               "linear-gradient(to right, transparent, black 6%, black 94%, transparent)",
           }}
         >
-          <div className="flex gap-6">
+          <div className="flex gap-4 sm:gap-6">
             {items.map((item, i) => {
               const Icon = item.icon;
               const isActive = i === selectedIndex;
               return (
                 <div
                   key={item.title}
-                  className="shrink-0 grow-0 basis-[88%] sm:basis-[45%] lg:basis-[32%]"
+                  className="shrink-0 grow-0 basis-[84%] sm:basis-[45%] lg:basis-[32%]"
                 >
                   <article
-                    className={`group relative h-full p-5 sm:p-8 rounded-2xl glass shadow-card transition-all duration-500 flex flex-col ${
+                    className={`group relative overflow-hidden h-full p-5 sm:p-8 rounded-2xl glass shadow-card transition-all duration-500 flex flex-col ${
                       isActive
-                        ? "scale-100 md:scale-[1.04] shadow-elegant"
+                        ? "scale-100 md:scale-[1.04] shadow-elegant max-sm:border max-sm:border-primary/35"
                         : "scale-95 opacity-70 hover:opacity-100"
                     }`}
                   >
+                    <span
+                      aria-hidden="true"
+                      className="sm:hidden pointer-events-none absolute inset-x-6 top-0 h-[2px] bg-gradient-to-r from-transparent via-primary/75 to-transparent"
+                    />
                     <div
                       className="absolute inset-0 rounded-2xl opacity-60 pointer-events-none"
                       style={{ background: "var(--gradient-mesh)" }}
                     />
                     <div className="relative flex flex-col h-full">
                       <div className="flex flex-wrap sm:flex-nowrap items-center gap-3 sm:gap-4 mb-4 sm:mb-5">
-                        <div className="shrink-0 w-12 h-12 sm:w-14 sm:h-14 rounded-xl flex items-center justify-center gradient-primary shadow-glow">
-                          <Icon className="w-6 h-6 sm:w-7 sm:h-7 text-primary-foreground" />
+                        <div className="shrink-0 w-11 h-11 sm:w-14 sm:h-14 rounded-xl flex items-center justify-center gradient-primary shadow-glow">
+                          <Icon className="w-5 h-5 sm:w-7 sm:h-7 text-primary-foreground" />
                         </div>
-                        <span className="text-[9px] sm:text-[10px] uppercase tracking-widest text-primary dark:text-accent font-semibold">
+                        <span className="text-[10px] uppercase tracking-widest text-primary dark:text-accent font-semibold">
                           {item.category}
+                        </span>
+                        <span className="sm:hidden ml-auto font-mono text-[11px] font-bold text-primary/50">
+                          {String(i + 1).padStart(2, "0")}
                         </span>
                       </div>
 
@@ -315,7 +322,7 @@ const WhyHireMe = () => {
                         {item.title}
                       </h3>
 
-                      <p className="text-xs sm:text-base text-muted-foreground leading-relaxed line-clamp-3 flex-1">
+                      <p className="text-[13px] sm:text-base text-muted-foreground leading-relaxed line-clamp-3 flex-1">
                         {item.text}
                       </p>
 
@@ -335,8 +342,44 @@ const WhyHireMe = () => {
           </div>
         </div>
 
-        {/* Dots */}
-        <div className="max-w-xs mx-auto flex flex-wrap justify-center gap-1.5 sm:gap-2 mt-6 sm:mt-8">
+        {/* Mobile Controls (Compact Prev/Next + Animated Progress Track) */}
+        <div className="flex md:hidden items-center justify-center gap-3.5 mt-4 px-2">
+          <button
+            type="button"
+            onClick={scrollPrev}
+            aria-label="Previous slide"
+            className="w-10 h-10 shrink-0 rounded-full glass border border-primary/25 shadow-card flex items-center justify-center active:scale-95 transition-transform"
+          >
+            <ChevronLeft className="w-5 h-5" />
+          </button>
+          <div className="flex items-center gap-2.5 px-3.5 py-2 rounded-full glass border border-border/60">
+            <span className="font-mono text-[11px] font-bold text-primary">
+              {String(selectedIndex + 1).padStart(2, "0")}
+            </span>
+            <div className="w-20 h-1.5 rounded-full bg-muted overflow-hidden">
+              <div
+                className="h-full rounded-full gradient-primary transition-all duration-300"
+                style={{
+                  width: `${((selectedIndex + 1) / (scrollSnaps.length || items.length)) * 100}%`,
+                }}
+              />
+            </div>
+            <span className="font-mono text-[11px] text-muted-foreground">
+              {scrollSnaps.length || items.length}
+            </span>
+          </div>
+          <button
+            type="button"
+            onClick={scrollNext}
+            aria-label="Next slide"
+            className="w-10 h-10 shrink-0 rounded-full glass border border-primary/25 shadow-card flex items-center justify-center active:scale-95 transition-transform"
+          >
+            <ChevronRight className="w-5 h-5" />
+          </button>
+        </div>
+
+        {/* Desktop Dots */}
+        <div className="hidden md:flex max-w-xs mx-auto flex-wrap justify-center gap-2 mt-8">
           {scrollSnaps.map((_, i) => (
             <button
               key={i}
@@ -354,20 +397,20 @@ const WhyHireMe = () => {
 
       {/* Modal */}
       <Dialog open={!!openItem} onOpenChange={handleClose}>
-        <DialogContent className="max-w-lg max-h-[85dvh] overflow-y-auto">
+        <DialogContent className="w-[92vw] sm:w-full max-w-lg max-h-[85dvh] overflow-y-auto rounded-2xl sm:rounded-lg p-5 sm:p-6">
           {openItem && (
             <>
-              <DialogHeader>
-                <div className="flex items-center gap-4 mb-2">
-                  <div className="shrink-0 w-12 h-12 rounded-xl flex items-center justify-center gradient-primary shadow-glow">
-                    <openItem.icon className="w-6 h-6 text-primary-foreground" />
+              <DialogHeader className="text-left">
+                <div className="flex items-center gap-3 sm:gap-4 mb-2">
+                  <div className="shrink-0 w-11 h-11 sm:w-12 sm:h-12 rounded-xl flex items-center justify-center gradient-primary shadow-glow">
+                    <openItem.icon className="w-5 h-5 sm:w-6 sm:h-6 text-primary-foreground" />
                   </div>
                   <span className="text-[10px] uppercase tracking-widest text-primary dark:text-accent font-semibold">
                     {openItem.category}
                   </span>
                 </div>
-                <DialogTitle className="text-2xl">{openItem.title}</DialogTitle>
-                <DialogDescription className="text-base text-muted-foreground leading-relaxed pt-2">
+                <DialogTitle className="text-xl sm:text-2xl">{openItem.title}</DialogTitle>
+                <DialogDescription className="text-sm sm:text-base text-muted-foreground leading-relaxed pt-2">
                   {openItem.details}
                 </DialogDescription>
               </DialogHeader>

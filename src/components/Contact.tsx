@@ -84,7 +84,7 @@ const ContactForm = () => {
   };
 
   const field =
-    "w-full px-4 py-3 rounded-xl bg-background/40 border border-border outline-none transition-smooth focus:border-primary/60 focus:shadow-glow focus:bg-background/60 text-foreground placeholder:text-muted-foreground/60 text-sm";
+    "w-full px-4 py-3 rounded-xl bg-background/40 border border-border outline-none transition-smooth focus:border-primary/60 focus:shadow-glow focus:bg-background/60 text-foreground placeholder:text-muted-foreground/60 text-base sm:text-sm";
 
   return (
     <motion.form
@@ -93,11 +93,22 @@ const ContactForm = () => {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: false, amount: 0.2 }}
       transition={{ duration: 0.6, ease: "easeInOut" }}
-      className="glass rounded-3xl p-5 sm:p-8 shadow-elegant relative overflow-hidden"
+      className="glass rounded-2xl sm:rounded-3xl p-4 sm:p-8 shadow-elegant relative overflow-hidden"
     >
       <div className="absolute -top-16 -left-16 w-48 h-48 rounded-full bg-primary/30 blur-3xl pointer-events-none" />
+      <span
+        aria-hidden="true"
+        className="sm:hidden pointer-events-none absolute inset-x-8 top-0 h-[2px] bg-gradient-to-r from-transparent via-primary/80 to-transparent"
+      />
       <div className="relative">
-        <h3 className="text-2xl font-bold mb-1 text-foreground">Get in Touch</h3>
+        <div className="sm:hidden flex items-center justify-between gap-2 mb-3 pb-2.5 border-b border-border/40 text-[10px] font-mono">
+          <span className="inline-flex items-center gap-1.5 text-emerald-500 font-semibold">
+            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-ping" />
+            DIRECT LINE
+          </span>
+          <span className="text-muted-foreground">Fast Response</span>
+        </div>
+        <h3 className="text-xl sm:text-2xl font-bold mb-1 text-foreground">Get in Touch</h3>
         <p className="text-sm text-muted-foreground mb-6">Send me a quick message — I'll reply soon.</p>
 
         <div className="space-y-4">
@@ -128,7 +139,7 @@ const ContactForm = () => {
           </div>
           <div>
             <textarea
-              className={`${field} min-h-[120px] resize-y`}
+              className={`${field} min-h-[100px] sm:min-h-[120px] resize-y`}
               placeholder="Your message"
               value={form.message}
               onChange={(e) => {
@@ -163,6 +174,27 @@ const ContactForm = () => {
 
 const Contact = () => (
   <Section id="contact" eyebrow="Let's connect" title="Get In Touch">
+    {/* Mobile-only 1-Tap Quick Connect Dock */}
+    <div className="sm:hidden mb-5">
+      <div className="grid grid-cols-5 gap-2">
+        {contacts.map((c) => (
+          <a
+            key={`dock-${c.label}`}
+            href={c.href}
+            target={c.href.startsWith("http") ? "_blank" : undefined}
+            rel="noreferrer"
+            aria-label={c.label}
+            className="glass mobile-card-shine rounded-2xl py-3 px-1 flex flex-col items-center justify-center gap-1.5 border border-border/60 active:scale-95 transition-transform"
+          >
+            <c.icon className="text-primary dark:text-accent" size={20} />
+            <span className="text-[9.5px] font-semibold text-foreground/85 truncate max-w-full">
+              {c.label}
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+
     <div className="max-w-2xl mx-auto">
       <ContactForm />
     </div>
@@ -172,7 +204,7 @@ const Contact = () => (
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.15 }}
       transition={{ duration: 0.5 }}
-      className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4 mt-8 sm:mt-10"
+      className="hidden sm:grid sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4 mt-8 sm:mt-10"
     >
       {contacts.map((c, idx) => (
         <a
@@ -180,18 +212,18 @@ const Contact = () => (
           href={c.href}
           target={c.href.startsWith("http") ? "_blank" : undefined}
           rel="noreferrer"
-          className={`glass rounded-2xl p-3.5 sm:p-5 hover:bg-primary/10 hover:-translate-y-1 transition-smooth group text-center flex flex-col items-center justify-center ${
+          className={`glass rounded-2xl p-3.5 sm:p-5 hover:bg-primary/10 hover:-translate-y-1 transition-smooth group text-center flex flex-col items-center justify-center min-w-0 ${
             idx === 4 ? "col-span-2 sm:col-span-1" : ""
           }`}
         >
-          <c.icon className="mx-auto mb-2 text-primary dark:text-accent group-hover:scale-110 transition-smooth" size={24} />
+          <c.icon className="mx-auto mb-2 text-primary dark:text-accent group-hover:scale-110 transition-smooth shrink-0" size={24} />
           <div className="text-[10px] sm:text-xs uppercase tracking-wider text-muted-foreground font-medium">{c.label}</div>
-          <div className="text-xs sm:text-sm font-semibold mt-0.5 sm:mt-1 break-all line-clamp-1 group-hover:text-primary transition-colors text-foreground">{c.value}</div>
+          <div className="text-[11px] sm:text-sm font-semibold mt-0.5 sm:mt-1 truncate sm:whitespace-normal sm:break-all sm:line-clamp-1 w-full group-hover:text-primary transition-colors text-foreground">{c.value}</div>
         </a>
       ))}
     </motion.div>
 
-    <footer className="text-center text-xs sm:text-sm text-muted-foreground mt-12 sm:mt-16 pb-24 sm:pb-8 font-mono px-4">
+    <footer className="text-center text-xs sm:text-sm text-muted-foreground mt-8 sm:mt-16 pb-2 sm:pb-8 font-mono px-4">
       © {new Date().getFullYear()} Aswin Kumar M · Crafted with ❤️ and lots of ☕
     </footer>
   </Section>

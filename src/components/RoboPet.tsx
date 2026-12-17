@@ -211,6 +211,8 @@ export default function RoboPet() {
 
   const dragPosRef = useRef({ x: 0, bottom: HOME_BOTTOM_PX });
 
+  const getHalf = () => (typeof window !== "undefined" && window.innerWidth < 640 ? 54 : 88);
+
   const onStuntTrigger = useCallback(() => {
     if (stuntActiveRef.current) return;
     sayRef.current?.(
@@ -221,8 +223,9 @@ export default function RoboPet() {
       ],
       2000
     );
-    const curScreenX = (dragPosRef.current?.x ?? 0) + 88;
-    const curScreenY = window.innerHeight - ((dragPosRef.current?.bottom ?? HOME_BOTTOM_PX) + 88);
+    const half = getHalf();
+    const curScreenX = (dragPosRef.current?.x ?? 0) + half;
+    const curScreenY = window.innerHeight - ((dragPosRef.current?.bottom ?? HOME_BOTTOM_PX) + half);
     triggerLaunchRef.current?.({
       x: curScreenX,
       y: curScreenY,
@@ -360,13 +363,20 @@ export default function RoboPet() {
     });
 
     // ---- Robot Assembly (EVE) in Screen-Pixel Coordinates ----
+    let mobileScale = width < 640 ? 0.62 : 1;
+    let effectiveSize = mobileScale < 1 ? Math.round(WIDGET_SIZE * mobileScale) : WIDGET_SIZE;
+    let halfSize = mobileScale < 1 ? 54 : 88;
+
+    shell.style.width = `${effectiveSize}px`;
+    shell.style.height = `${effectiveSize}px`;
+
     const robotRoot = new THREE.Group();
-    robotRoot.position.set(88, HOME_BOTTOM_PX + 88, 0);
+    robotRoot.position.set(halfSize, HOME_BOTTOM_PX + halfSize, 0);
     scene.add(robotRoot);
 
     const robotOffset = new THREE.Group();
-    robotOffset.position.set(0, -1.2 * 65, 0);
-    robotOffset.scale.set(65, 65, 65);
+    robotOffset.position.set(0, -1.2 * 65 * mobileScale, 0);
+    robotOffset.scale.set(65 * mobileScale, 65 * mobileScale, 65 * mobileScale);
     robotRoot.add(robotOffset);
 
     const robot = new THREE.Group();
@@ -1013,11 +1023,11 @@ export default function RoboPet() {
     let isLiftAnnounced = false;
 
     function clampX(x) {
-      return THREE.MathUtils.clamp(x, 0, Math.max(0, window.innerWidth - WIDGET_SIZE));
+      return THREE.MathUtils.clamp(x, 0, Math.max(0, window.innerWidth - effectiveSize));
     }
 
     function clampBottom(bottom) {
-      const topLimit = Math.max(HOME_BOTTOM_PX, window.innerHeight - WIDGET_SIZE - 20);
+      const topLimit = Math.max(HOME_BOTTOM_PX, window.innerHeight - effectiveSize - 20);
       return THREE.MathUtils.clamp(bottom, HOME_BOTTOM_PX, topLimit);
     }
 
@@ -1033,10 +1043,10 @@ export default function RoboPet() {
     }
 
     // ---- Cursor targeting, anchored to the robot's real screen position ----
-    const robotAnchor = { x: 88, y: 0 };
+    const robotAnchor = { x: halfSize, y: 0 };
     function updateRobotAnchor() {
-      robotAnchor.x = (drag?.x ?? 0) + 88;
-      robotAnchor.y = window.innerHeight - ((drag?.bottom ?? HOME_BOTTOM_PX) + 88 + 23.4);
+      robotAnchor.x = (drag?.x ?? 0) + halfSize;
+      robotAnchor.y = window.innerHeight - ((drag?.bottom ?? HOME_BOTTOM_PX) + halfSize + 23.4 * mobileScale);
     }
     updateRobotAnchor();
 
@@ -1294,7 +1304,7 @@ export default function RoboPet() {
       grounded = true;
       returnDueAt = 0;
       applyShellPosition(0, HOME_BOTTOM_PX);
-      robotRoot.position.set(88, HOME_BOTTOM_PX + 88, 0);
+      robotRoot.position.set(halfSize, HOME_BOTTOM_PX + halfSize, 0);
       robotRoot.rotation.set(0, 0, 0);
       bodyGroup.position.set(0, 0, 0);
       bodyGroup.rotation.set(0, 0, 0);
@@ -1320,6 +1330,13 @@ export default function RoboPet() {
       width = window.innerWidth;
       height = window.innerHeight;
       if (!width || !height) return;
+      mobileScale = width < 640 ? 0.62 : 1;
+      effectiveSize = mobileScale < 1 ? Math.round(WIDGET_SIZE * mobileScale) : WIDGET_SIZE;
+      halfSize = mobileScale < 1 ? 54 : 88;
+      shell.style.width = `${effectiveSize}px`;
+      shell.style.height = `${effectiveSize}px`;
+      robotOffset.position.set(0, -1.2 * 65 * mobileScale, 0);
+      robotOffset.scale.set(65 * mobileScale, 65 * mobileScale, 65 * mobileScale);
       camera.left = 0;
       camera.right = width;
       camera.top = height;
@@ -1435,7 +1452,7 @@ export default function RoboPet() {
         } else {
           if (mesh.parent !== scene) {
             scene.add(mesh);
-            mesh.scale.set(65, 65, 65);
+            mesh.scale.set(65 * mobileScale, 65 * mobileScale, 65 * mobileScale);
           }
           mesh.position.set(p.x, H - p.y, 0);
           mesh.rotation.z = -p.rot * (Math.PI / 180);
@@ -1467,7 +1484,7 @@ export default function RoboPet() {
       drag.x = 0;
       drag.bottom = HOME_BOTTOM_PX;
       applyShellPosition(0, HOME_BOTTOM_PX);
-      robotRoot.position.set(88, HOME_BOTTOM_PX + 88, 0);
+      robotRoot.position.set(halfSize, HOME_BOTTOM_PX + halfSize, 0);
       camera.position.set(0, 0, 0);
     }
     resetStuntMeshesRef.current = resetStuntMeshes;
@@ -2315,7 +2332,7 @@ export default function RoboPet() {
       eyeAnim.scanLaserY = tgtScanLaser;
       eyeAnim.colorMode = tgtColorMode;
 
-        robotRoot.position.set(drag.x + 88, drag.bottom + 88, 0);
+        robotRoot.position.set(drag.x + halfSize, drag.bottom + halfSize, 0);
         robotRoot.rotation.set(0, 0, 0);
         drawEveEyes({ t });
 
@@ -2420,8 +2437,8 @@ export default function RoboPet() {
             className="bg-[hsl(var(--robopet-bubble))] text-[hsl(var(--robopet-bubble-foreground))] border border-primary shadow-lg"
             style={{
               position: "absolute",
-              bottom: "100%",
-              left: 0,
+              bottom: "calc(100% + 4px)",
+              left: 4,
               width: "min(175px, calc(100vw - 24px))",
               maxWidth: 175,
               borderRadius: 8,
@@ -2441,7 +2458,7 @@ export default function RoboPet() {
         {/* Transparent interactive hit target for pointer capture & clicks */}
         <div
           ref={hitAreaRef}
-          className="w-[140px] h-[155px] sm:w-full sm:h-full"
+          className="w-full h-full"
           style={{ pointerEvents: "auto", cursor: "grab", touchAction: "none" }}
           title="Single-click to react, drag to fly, double-click to see me go crazy! 🚀"
         />
